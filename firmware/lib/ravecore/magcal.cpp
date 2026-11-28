@@ -50,4 +50,4 @@ void MagCalSession::reset() {
     hasData_ = false;
 }
 
-} // namespace ravecore
+}

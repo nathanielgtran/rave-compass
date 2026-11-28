@@ -1,20 +1,4 @@
 #pragma once
-/*
- * heading.h — tilt-compensated compass heading (pure C++17, no hardware deps)
- *
- * Axis convention (NED — North-East-Down, standard for aerial/navigation):
- *   Accelerometer:  ax = forward (X), ay = right (Y), az = down (Z)
- *   Magnetometer:   mx = forward (X), my = right (Y), mz = down (Z)
- *
- * Mount the IMU so its X-axis aligns with the token's "forward" direction
- * (the pixel-0 face of the LED ring). Z-axis points down in normal
- * lanyard-hanging orientation.
- *
- * At rest (device flat, face up): ax~0, ay~0, az~1g (gravity down).
- *
- * Calibration removes hard-iron offsets collected during figure-8 motion.
- * Soft-iron correction is not implemented (deferred; gather data first).
- */
 
 #include <cstdint>
 

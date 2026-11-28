@@ -1,10 +1,6 @@
 #include "protocol.h"
 #include <cstring>
 
-// ---------------------------------------------------------------------------
-// CRC8 — polynomial 0x07, initial value 0x00.
-// Covers an arbitrary byte buffer. Table-free (small code, no flash table).
-// ---------------------------------------------------------------------------
 uint8_t crc8(const uint8_t* data, size_t len) {
     uint8_t crc = 0x00;
     for (size_t i = 0; i < len; i++) {
@@ -17,14 +13,9 @@ uint8_t crc8(const uint8_t* data, size_t len) {
     return crc;
 }
 
-// ---------------------------------------------------------------------------
-// pack — little-endian serialisation + CRC append
-// ---------------------------------------------------------------------------
 size_t pack(const PositionFrame& f, uint8_t* buf) {
-    // Top 2 bits = version (FrameVersion value shifted left 6), bottom 6 = id.
     buf[0] = static_cast<uint8_t>((f.version & 0xC0) | (f.id & 0x3F));
 
-    // int32 little-endian
     buf[1] = static_cast<uint8_t>(f.latE7 & 0xFF);
     buf[2] = static_cast<uint8_t>((f.latE7 >> 8)  & 0xFF);
     buf[3] = static_cast<uint8_t>((f.latE7 >> 16) & 0xFF);
@@ -35,28 +26,22 @@ size_t pack(const PositionFrame& f, uint8_t* buf) {
     buf[7] = static_cast<uint8_t>((f.lonE7 >> 16) & 0xFF);
     buf[8] = static_cast<uint8_t>((f.lonE7 >> 24) & 0xFF);
 
-    // uint16 little-endian
     buf[9]  = static_cast<uint8_t>(f.seq & 0xFF);
     buf[10] = static_cast<uint8_t>((f.seq >> 8) & 0xFF);
 
     buf[11] = f.battPct;
 
-    // CRC over bytes 0..11
     buf[12] = crc8(buf, FRAME_LEN - 1);
 
     return FRAME_LEN;
 }
 
-// ---------------------------------------------------------------------------
-// unpack — validate length + CRC, then deserialise
-// ---------------------------------------------------------------------------
 bool unpack(const uint8_t* buf, size_t len, PositionFrame& f) {
     if (len < FRAME_LEN) return false;
 
     uint8_t expected = crc8(buf, FRAME_LEN - 1);
     if (buf[FRAME_LEN - 1] != expected) return false;
 
-    // Decode version from top 2 bits; device id from bottom 6 bits.
     f.version = buf[0] & 0xC0;
     f.id      = buf[0] & 0x3F;
 
