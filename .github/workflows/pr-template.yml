@@ -1,8 +1,5 @@
 name: PR template
 
-# Fails a PR whose body skips the fleet template (What / Why / Proof /
-# Risk + rollback). Source: nathanielgtran/.github; bump both SHAs together.
-
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
@@ -12,7 +9,7 @@ permissions:
 
 jobs:
   pr-template:
-    uses: nathanielgtran/.github/.github/workflows/pr-template-check.yml@a810707c56aa01753105a56aef25f0d570028e2f
+    uses: nathanielgtran/.github/.github/workflows/pr-template-check.yml@31d67eda2898d85b9c94afdd310cb2d1dc2864f8
     with:
-      ref: a810707c56aa01753105a56aef25f0d570028e2f
+      ref: 31d67eda2898d85b9c94afdd310cb2d1dc2864f8
       runs_on: '"ubuntu-latest"'

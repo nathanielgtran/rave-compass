@@ -1,21 +1,8 @@
 #include "crypto.h"
 #include <cstring>
 
-/*
- * AES-128 implementation (FIPS-197).
- * Pure C++17, no hardware dependencies.
- *
- * FIPS-197 known-answer test vector:
- *   key       : 000102030405060708090a0b0c0d0e0f
- *   plaintext : 00112233445566778899aabbccddeeff
- *   ciphertext: 69c4e0d86a7b04300d8a8b8da1502802
- */
-
 namespace ravecore {
 
-// ---------------------------------------------------------------------------
-// AES S-box (FIPS-197, Figure 7)
-// ---------------------------------------------------------------------------
 static const uint8_t SBOX[256] = {
     0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5,
     0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
@@ -51,15 +38,11 @@ static const uint8_t SBOX[256] = {
     0x41, 0x99, 0x2d, 0x0f, 0xb0, 0x54, 0xbb, 0x16,
 };
 
-// AES round constants (FIPS-197, Table 5)
 static const uint8_t RCON[11] = {
     0x00, 0x01, 0x02, 0x04, 0x08, 0x10,
     0x20, 0x40, 0x80, 0x1b, 0x36,
 };
 
-// ---------------------------------------------------------------------------
-// GF(2^8) multiply: irreducible poly x^8 + x^4 + x^3 + x + 1 (0x11b)
-// ---------------------------------------------------------------------------
 static inline uint8_t xtime(uint8_t b) {
     return static_cast<uint8_t>((b << 1) ^ ((b & 0x80) ? 0x1b : 0x00));
 }
@@ -76,29 +59,20 @@ static inline uint8_t gmul(uint8_t a, uint8_t b) {
     return p;
 }
 
-// ---------------------------------------------------------------------------
-// AES SubBytes — apply S-box to every byte in state
-// ---------------------------------------------------------------------------
 static void subBytes(uint8_t state[16]) {
     for (int i = 0; i < 16; i++) {
         state[i] = SBOX[state[i]];
     }
 }
 
-// ---------------------------------------------------------------------------
-// AES ShiftRows — rotate each row left by its row index
-// State is column-major: state[col*4 + row]
-// ---------------------------------------------------------------------------
 static void shiftRows(uint8_t state[16]) {
     uint8_t tmp;
-    // Row 1: shift left by 1
     tmp        = state[0 * 4 + 1];
     state[0 * 4 + 1] = state[1 * 4 + 1];
     state[1 * 4 + 1] = state[2 * 4 + 1];
     state[2 * 4 + 1] = state[3 * 4 + 1];
     state[3 * 4 + 1] = tmp;
 
-    // Row 2: shift left by 2
     tmp        = state[0 * 4 + 2];
     state[0 * 4 + 2] = state[2 * 4 + 2];
     state[2 * 4 + 2] = tmp;
@@ -106,7 +80,6 @@ static void shiftRows(uint8_t state[16]) {
     state[1 * 4 + 2] = state[3 * 4 + 2];
     state[3 * 4 + 2] = tmp;
 
-    // Row 3: shift left by 3 (= right by 1)
     tmp        = state[3 * 4 + 3];
     state[3 * 4 + 3] = state[2 * 4 + 3];
     state[2 * 4 + 3] = state[1 * 4 + 3];
@@ -114,9 +87,6 @@ static void shiftRows(uint8_t state[16]) {
     state[0 * 4 + 3] = tmp;
 }
 
-// ---------------------------------------------------------------------------
-// AES MixColumns — GF(2^8) column mix (FIPS-197 Section 5.1.3)
-// ---------------------------------------------------------------------------
 static void mixColumns(uint8_t state[16]) {
     for (int c = 0; c < 4; c++) {
         uint8_t* col = state + c * 4;
@@ -128,32 +98,22 @@ static void mixColumns(uint8_t state[16]) {
     }
 }
 
-// ---------------------------------------------------------------------------
-// AES AddRoundKey — XOR state with round key
-// ---------------------------------------------------------------------------
 static void addRoundKey(uint8_t state[16], const uint8_t* rk) {
     for (int i = 0; i < 16; i++) {
         state[i] ^= rk[i];
     }
 }
 
-// ---------------------------------------------------------------------------
-// AES-128 key expansion (FIPS-197 Section 5.2)
-// Produces 11 round keys * 16 bytes = 176 bytes in w[].
-// ---------------------------------------------------------------------------
 static void expandKey(const uint8_t key[16], uint8_t w[176]) {
     std::memcpy(w, key, 16);
     for (int i = 4; i < 44; i++) {
         uint8_t temp[4];
         std::memcpy(temp, w + (i - 1) * 4, 4);
         if (i % 4 == 0) {
-            // RotWord
             uint8_t t = temp[0];
             temp[0] = temp[1]; temp[1] = temp[2];
             temp[2] = temp[3]; temp[3] = t;
-            // SubWord
             for (int j = 0; j < 4; j++) temp[j] = SBOX[temp[j]];
-            // Rcon XOR
             temp[0] ^= RCON[i / 4];
         }
         for (int j = 0; j < 4; j++) {
@@ -162,9 +122,6 @@ static void expandKey(const uint8_t key[16], uint8_t w[176]) {
     }
 }
 
-// ---------------------------------------------------------------------------
-// aes128Encrypt — FIPS-197 AES-128 block encrypt
-// ---------------------------------------------------------------------------
 void aes128Encrypt(const uint8_t key[16], const uint8_t in[16], uint8_t out[16]) {
     uint8_t w[176];
     expandKey(key, w);
@@ -181,7 +138,6 @@ void aes128Encrypt(const uint8_t key[16], const uint8_t in[16], uint8_t out[16])
         addRoundKey(state, w + round * 16);
     }
 
-    // Final round (no MixColumns)
     subBytes(state);
     shiftRows(state);
     addRoundKey(state, w + 10 * 16);
@@ -189,9 +145,6 @@ void aes128Encrypt(const uint8_t key[16], const uint8_t in[16], uint8_t out[16])
     std::memcpy(out, state, 16);
 }
 
-// ---------------------------------------------------------------------------
-// buildCtrBlock — assemble 16-byte CTR nonce: salt[8] || extSeq[4,LE] || blockCtr[4,LE]
-// ---------------------------------------------------------------------------
 void buildCtrBlock(uint8_t block[16], const uint8_t salt[8],
                    uint32_t extSeq, uint32_t blockCtr) {
     std::memcpy(block, salt, 8);
@@ -205,12 +158,7 @@ void buildCtrBlock(uint8_t block[16], const uint8_t salt[8],
     block[15] = static_cast<uint8_t>((blockCtr >> 24) & 0xFF);
 }
 
-// ---------------------------------------------------------------------------
-// Internal CTR apply — generate 12-byte keystream and XOR buf in-place.
-// Payload is 12 bytes so a single AES block (16-byte keystream) covers it.
-// ---------------------------------------------------------------------------
 static void ctrApply(uint8_t* buf12, uint16_t seq, const CrewKey& ck) {
-    // Zero-extend seq to uint32 — safe for session seq < 65536 (one rave night)
     uint32_t extSeq = static_cast<uint32_t>(seq);
 
     uint8_t ctrBlock[16];
@@ -229,7 +177,7 @@ void encryptFrame(uint8_t* buf12, uint16_t seq, const CrewKey& ck) {
 }
 
 void decryptFrame(uint8_t* buf12, uint16_t seq, const CrewKey& ck) {
-    ctrApply(buf12, seq, ck);  // CTR is symmetric
+    ctrApply(buf12, seq, ck);
 }
 
-} // namespace ravecore
+}
