@@ -1,5 +1,6 @@
 # Changelog
 
+- chore-13: `claude-review` caller pinned to do-no-work a1d08c8.
 - chore-12: `uses:` in the shared-workflow callers name `nathan-iel-tran/{.github,do-no-work}` instead of `nathanielgtran/` (same SHA pins); GitHub does not redirect reusable-workflow refs after the org transfer. No runtime change.
 - chore-11: remove narration comments from workflows and firmware (no behaviour change); add fleet comment-check; bump pr-template pin to 31d67ed
 - chore-10: OpenSpec baseline: `openspec/config.yaml` plus 5 specs of current `firmware/lib/ravecore` behaviour (air-frame, frame-encryption, bearing-and-distance, compass-heading, token-display; 26 requirements), derived from the code and checked against it; OpenSpec section in CLAUDE.md. No firmware or behaviour change.
@@ -17,4 +18,3 @@
 - docs-3: Totem teardown + competitor round 2 research; PLAN.md — architecture, BOM, 5 build phases
 - docs-2: hardware research report (Sept 2026) — prior art, board matrix, radio physics, 3 build configs; README findings summary
 - docs-1: initial project brief — problem, physics, requirements, candidate architectures, roadmap
-- chore-13: `claude-review` caller pinned to do-no-work a1d08c8.
