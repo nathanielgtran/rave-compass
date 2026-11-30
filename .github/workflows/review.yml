@@ -12,8 +12,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: nathan-iel-tran/do-no-work/.github/workflows/claude-review.yml@6860710701790464e028948f807dc627a7a68d03
+    uses: nathan-iel-tran/do-no-work/.github/workflows/claude-review.yml@a1d08c88116d313f20a5cb26937713272da5fa1b # do-no-work a1d08c8
     with:
-      tools-ref: 6860710701790464e028948f807dc627a7a68d03
+      tools-ref: a1d08c88116d313f20a5cb26937713272da5fa1b
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
