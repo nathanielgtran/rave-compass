@@ -1,5 +1,6 @@
 # Changelog
 
+- docs-9: diagram index docs/diagrams.md, system overview embedded in README, `doc-diagrams` OpenSpec capability (change docs-diagrams-openspec-refresh archived), CLAUDE.md commands + diagram pointer. No firmware change.
 - chore-13: `claude-review` caller pinned to do-no-work a1d08c8.
 - chore-12: `uses:` in the shared-workflow callers name `nathan-iel-tran/{.github,do-no-work}` instead of `nathanielgtran/` (same SHA pins); GitHub does not redirect reusable-workflow refs after the org transfer. No runtime change.
 - chore-11: remove narration comments from workflows and firmware (no behaviour change); add fleet comment-check; bump pr-template pin to 31d67ed

@@ -15,7 +15,12 @@ GPS itself works with zero cell signal — it's receive-only from satellites, so
 
 No mesh, no pairing, no accounts, no cloud, no phone required. Tokens never transmit, so any number of friends can listen.
 
-Full architecture, diagrams, BOM and build phases: **[PLAN.md](PLAN.md)**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/system-overview-dark.svg">
+  <img alt="One anchor beacon broadcasts its position over one-way 915 MHz LoRa to N receive-only pointer tokens; all devices take their own fix from GPS satellites." src="docs/diagrams/system-overview.svg">
+</picture>
+
+All diagrams: **[docs/diagrams.md](docs/diagrams.md)**. Full architecture, BOM and build phases: **[PLAN.md](PLAN.md)**.
 
 ## Why this design
 
@@ -57,7 +62,7 @@ Key prior art: [spoke](https://github.com/FeruzTopalov/spoke) (GPS-PPS-synced be
 ## Repo layout
 
 ```
-docs/       research, decisions, field-test notes
+docs/       research, protocol, diagrams, field-test notes
 hardware/   schematics, BOMs, enclosure CAD
 firmware/   beacon + token firmware (one codebase, two roles)
 ```
