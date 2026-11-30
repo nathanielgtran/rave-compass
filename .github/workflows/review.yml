@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: nathan-iel-tran/do-no-work/.github/workflows/claude-review.yml@a1d08c88116d313f20a5cb26937713272da5fa1b # do-no-work a1d08c8
+    uses: nathan-iel-tran/do-no-work/.github/workflows/claude-review.yml@a1d08c88116d313f20a5cb26937713272da5fa1b
     with:
       tools-ref: a1d08c88116d313f20a5cb26937713272da5fa1b
     secrets:
