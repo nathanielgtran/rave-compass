@@ -36,7 +36,7 @@ README.md    public-facing pitch + findings summary — keep current for contrib
 PLAN.md      architecture, diagrams, BOM, build phases, Current State section
 CLAUDE.md    this file
 CHANGELOG.md incrementing IDs (type-N), newest first
-docs/        research reports, decisions, field-test notes
+docs/        research reports, protocol, field-test notes; diagrams.md indexes docs/diagrams/ (diagram-design SVGs)
 hardware/    schematics, BOMs, enclosure CAD (mech eng mate owns CAD)
 firmware/    beacon + token firmware
 openspec/    specs of what the firmware does today + proposed changes
@@ -44,7 +44,7 @@ openspec/    specs of what the firmware does today + proposed changes
 
 ## OpenSpec
 
-- `openspec/specs/<capability>/spec.md` is the source of truth for what `firmware/lib/ravecore` does today (5 capabilities). Read the relevant spec before changing behaviour; if code and spec disagree, treat it as a bug in one of them and say which.
+- `openspec/specs/<capability>/spec.md` is the source of truth for what `firmware/lib/ravecore` does today (5 firmware capabilities) plus `doc-diagrams` (the diagram convention). Read the relevant spec before changing behaviour; if code and spec disagree, treat it as a bug in one of them and say which.
 - Non-trivial changes start as `openspec/changes/<id>/` (proposal.md, delta specs, tasks.md, design.md when warranted) before code. Trivial fixes and doc-only edits skip this.
 - Run `openspec validate --strict --all` before opening a PR that touches `openspec/`. Never hand-edit `openspec/specs/` outside a change; archiving merges the deltas in.
 - `openspec/config.yaml` holds project context and per-artifact rules. Specs describe built behaviour only; the runtime loop in `firmware/src/main.cpp` is still a stub and has no spec until it is implemented.
@@ -66,6 +66,10 @@ Docs are a first-class deliverable — the collaborators (mechanical + electrica
 - Public repo: no personal info (addresses, phone numbers, mates' names), no credentials, no venue-specific plans in committed files.
 - Commit style: `type: description` (no ticket prefix — hobby repo). No Claude co-author footer, no emojis.
 - Firmware code: C++/PlatformIO or ESP-IDF conventions once firmware/ exists; keep functions small, no swallowed errors.
+
+## Commands
+
+Run from `firmware/`: `pio test -e native` (Unity, acceptance gate), `pio run -e l1lite_token`, `pio run -e l1lite_beacon` (compile checks). CI runs the same on ubuntu-latest. Docs: `openspec validate --all --strict`.
 
 ## Hardware context
 
