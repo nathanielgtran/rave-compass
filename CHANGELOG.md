@@ -1,6 +1,7 @@
 # Changelog
 
 - chore-15: bump comment-check and pr-template checker pin to .github ea17fa0 (pr-template skips only dependabot, earlier checker fixes)
+- chore-14: `actions/checkout`, `setup-python` and `cache` in `ci.yml` pinned to commit SHAs (3 refs). CI config only, no firmware change.
 - docs-9: diagram index docs/diagrams.md, system overview embedded in README, `doc-diagrams` OpenSpec capability (change docs-diagrams-openspec-refresh archived), CLAUDE.md commands + diagram pointer. No firmware change.
 - chore-13: `claude-review` caller pinned to do-no-work a1d08c8.
 - chore-12: `uses:` in the shared-workflow callers name `nathan-iel-tran/{.github,do-no-work}` instead of `nathanielgtran/` (same SHA pins); GitHub does not redirect reusable-workflow refs after the org transfer. No runtime change.
