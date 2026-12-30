@@ -1,5 +1,6 @@
 # Changelog
 
+- chore-16: bump claude-review pin to do-no-work e33878b (the CI review reports every finding, not only the first).
 - chore-15: bump comment-check and pr-template checker pin to .github ea17fa0 (pr-template skips only dependabot, earlier checker fixes)
 - chore-14: `actions/checkout`, `setup-python` and `cache` in `ci.yml` pinned to commit SHAs (3 refs). CI config only, no firmware change.
 - docs-9: diagram index docs/diagrams.md, system overview embedded in README, `doc-diagrams` OpenSpec capability (change docs-diagrams-openspec-refresh archived), CLAUDE.md commands + diagram pointer. No firmware change.
