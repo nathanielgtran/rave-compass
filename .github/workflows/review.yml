@@ -14,6 +14,6 @@ jobs:
       pull-requests: write
     uses: nathan-iel-tran/do-no-work/.github/workflows/claude-review.yml@e33878bc14db2f2619b28c5e034ca26665bbd773
     with:
-      tools-ref: a1d08c88116d313f20a5cb26937713272da5fa1b
+      tools-ref: e33878bc14db2f2619b28c5e034ca26665bbd773
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
